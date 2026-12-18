@@ -59,7 +59,17 @@ Adapta el set al proyecto en lugar de rellenar por rellenar:
 
 En las plantillas, el texto entre `<!-- -->` es una guía para ti: bórralo al rellenar. Los ejemplos entre corchetes son orientativos; sustitúyelos por lo real.
 
-### 4. Cierra con un resumen
+Cuando algo sea una propuesta tuya que el usuario no confirmó (métricas, plazos, valores), dilo con texto visible en el documento, por ejemplo "(propuesta)" en la tabla o una línea que lo explique, y añade la pregunta a "Dudas abiertas". No uses comentarios `<!-- -->` para esto: quien lea el documento, o la IA que lo cargue, no debe tener que adivinar qué es dato y qué es sugerencia.
+
+### 4. Revisa antes de entregar
+Antes de resumir, comprueba los documentos generados (con `grep` si hay terminal):
+- No queda ningún `<!--` de las plantillas.
+- Los nombres de tablas, roles y herramientas coinciden entre documentos.
+- Todo archivo que `AGENTS.md` pide leer existe, y ninguno de los omitidos aparece mencionado.
+- Cada documento sigue corto; si una sección se alargó, recórtala.
+Corrige lo que falle antes de seguir.
+
+### 5. Cierra con un resumen
 Al terminar, entrega:
 - La lista de archivos creados y dónde están.
 - Las **Dudas abiertas** reunidas, para que el usuario las resuelva.
