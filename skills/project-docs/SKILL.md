@@ -20,7 +20,7 @@ Los documentos se leen en cada sesión de trabajo con la IA, así que cada líne
 ## Flujo
 
 ### 0. Revisa lo que ya existe
-Si ya hay `docs/`, `AGENTS.md` o `CLAUDE.md`, léelos primero. No sobrescribas nada sin preguntar: ofrece completar solo lo que falta o actualizar lo que cambió. Si hay código, lee el manifiesto (`package.json`, `pyproject.toml`, `pom.xml`, etc.) para detectar el stack real en lugar de preguntarlo.
+Si ya hay `docs/`, `AGENTS.md` o `CLAUDE.md`, léelos primero. No sobrescribas nada sin preguntar: ofrece completar solo lo que falta o actualizar lo que cambió (si es un cambio de decisión, sigue la sección "Cuando una decisión cambia después de generar"). Si hay código, lee el manifiesto (`package.json`, `pyproject.toml`, `pom.xml`, etc.) para detectar el stack real en lugar de preguntarlo.
 
 ### 1. Entrevista corta
 Haz las preguntas en **un solo mensaje**, numeradas, y omite las que ya puedas responder con el contexto o el código:
@@ -74,6 +74,20 @@ Al terminar, entrega:
 - La lista de archivos creados y dónde están.
 - Las **Dudas abiertas** reunidas, para que el usuario las resuelva.
 - El siguiente paso: revisar primero `PRD.md`, porque un error ahí contamina todo lo demás.
+
+## Cuando una decisión cambia después de generar
+
+Es normal que el usuario resuelva una duda abierta o cambie una decisión cuando los documentos ya existen (el stack, dónde se despliega, si debe funcionar sin internet, qué entra en la v1). Una decisión rara vez vive en un solo archivo: si cambias solo el documento donde aparece primero, los demás quedan contradiciéndolo y la IA seguirá el que lea antes.
+
+1. **Busca todo lo que toca.** Piensa qué documentos dependen de esa decisión y haz `grep` del término viejo en `docs/` y `AGENTS.md`. Guía de partida:
+   - *Stack:* ARCHITECTURE, DATABASE, CODE_STYLE, TESTING, AGENTS.
+   - *Alcance:* PRD, DATABASE, TESTING, AGENTS.
+   - *Dónde corre o conectividad (nube, servidor local, sin internet):* ARCHITECTURE, SECURITY, CODE_STYLE, TESTING, AGENTS, y DESIGN_SYSTEM si cambia cómo se cargan fuentes o recursos.
+2. **Piensa en las consecuencias que el usuario no mencionó.** Una decisión trae efectos indirectos: que funcione sin internet obliga a incluir las fuentes en el proyecto y a vigilar el reloj del servidor; que corra en un equipo local obliga a pensar en copias de seguridad y en una dirección fija. Agrégalos como reglas o como dudas abiertas.
+3. **Actualiza todos los archivos en el mismo cambio**, no solo el principal.
+4. **Limpia las dudas abiertas.** Quita del PRD la que se resolvió y añade las nuevas que la decisión generó.
+5. **Repite el paso 4 del flujo** ("Revisa antes de entregar") sobre el conjunto completo.
+6. **Dile al usuario qué archivos cambiaron y por qué**, en una línea cada uno, para que pueda comprobar que nada quedó fuera.
 
 ## Calidad de las reglas
 
